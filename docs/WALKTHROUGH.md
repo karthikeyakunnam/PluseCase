@@ -110,8 +110,8 @@ math rather than copied from a specific reference implementation's lookup table 
 same standard algorithm, original code.
 
 **Trade-off.** ~8:1 dynamic range compression for 2:1 size compression. Good enough for
-telephony-quality speech (measured 33.83 dB SNR on a 1 kHz test tone, comfortably above
-the 30 dB gate), not intended for music or wide dynamic range material.
+telephony-quality speech, not intended for music or wide dynamic range material. Run
+`snr_harness --codec ulaw` to measure the current codec result.
 
 **Failure mode.** An off-by-one in the segment/mantissa bit math produces audible
 quantization noise or clipping that gets *worse* at specific amplitude ranges (segment
@@ -298,8 +298,8 @@ confirmed by a ThreadSanitizer run of the full threaded pipeline reporting no ra
 
 **Trade-off.** The receive thread polls the socket with a 5 ms timeout rather than
 blocking indefinitely, purely so it stays responsive enough to notice idle timeouts and
-shutdown signals promptly — a small, constant CPU cost (measured ~1% for the whole
-three-thread receiver) in exchange for bounded shutdown latency.
+shutdown signals promptly. The current CPU cost is measured by
+`scripts/generate_metrics.sh` and recorded in `docs/METRICS.md`.
 
 **Failure mode.** Use `sleep_for` instead of an absolute-deadline `clock_nanosleep` and
 the playout clock drifts against wall-clock time over a long run — each frame arrives

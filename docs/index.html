@@ -114,19 +114,13 @@
   <section>
     <h2>Metrics</h2>
     <p style="color: var(--muted); font-size: 0.9rem; margin-top: -8px;">
-      Every number below comes from an actual pipeline run
-      (<code>scripts/generate_metrics.sh</code>), not a placeholder — see
-      <a href="METRICS.md">docs/METRICS.md</a> for the full table.
+      Measurements are generated from this checkout with
+      <code>scripts/generate_metrics.sh</code>. See
+      <a href="METRICS.md">docs/METRICS.md</a> for the latest measured results.
     </p>
-    <table>
-      <tr><th>Metric</th><th>Value</th></tr>
-      <tr><td>End-to-end latency, median / p95</td><td>114.0 ms / 130.0 ms</td></tr>
-      <tr><td>Max survivable loss</td><td>5% (PCM, SNR &ge; 10 dB threshold)</td></tr>
-      <tr><td>Codec SNR (mu-law / ADPCM)</td><td>33.83 dB / 21.07 dB</td></tr>
-      <tr><td>Compression ratio (mu-law / ADPCM)</td><td>2:1 / 4:1</td></tr>
-      <tr><td>Jitter buffer depth, mean / p95</td><td>100.0 ms / 100.0 ms</td></tr>
-      <tr><td>CPU usage (3-thread receiver)</td><td>1%</td></tr>
-    </table>
+    <p>Codec quality, latency, loss tolerance, jitter-buffer depth, underruns,
+      and CPU usage are measured by the repository tools rather than copied into
+      the page.</p>
   </section>
 
   <section>

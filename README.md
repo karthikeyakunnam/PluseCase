@@ -4,6 +4,11 @@ High-performance real-time audio transport built in C++17.
 
 Built by Karthikeya.
 
+This project is a fork of [`KrishnaSakalley/rtp-audio-streamer`](https://github.com/KrishnaSakalley/rtp-audio-streamer).
+Extended an open-source C++ RTP audio streamer (MIT) by adding a TCP control
+channel for session setup and codec negotiation, a metrics module, a reproducible
+benchmark, and fuzz testing.
+
 PulseCast sends audio over UDP using RTP-style packets and handles packet loss,
 jitter, reordering, duplication, adaptive buffering, packet-loss concealment,
 codec selection, and runtime metrics.
@@ -102,11 +107,11 @@ Compare fixed and adaptive jitter buffering:
 
 ```bash
 ./build/pulsecast benchmark \
-  --frames 5000 \
-  --jitter-ms 30 \
+  --frames 200 \
+  --jitter-ms 80 \
   --loss 0.05 \
   --seed 42 \
-  --output benchmark-results.csv
+  --output docs/benchmark-results.csv
 ```
 
 ## Fuzzing
@@ -129,6 +134,12 @@ cmake --build build-fuzz --target rtp_packet_fuzz
 - [Benchmark workflow](docs/benchmark-results.md)
 - [Component walkthrough](docs/WALKTHROUGH.md)
 - [Measured metrics](docs/METRICS.md)
+
+## Acknowledgements
+
+Thanks to [KrishnaSakalley/rtp-audio-streamer](https://github.com/KrishnaSakalley/rtp-audio-streamer)
+for the original open-source RTP audio streaming implementation and core media
+pipeline that this project extends.
 
 ## Project status
 

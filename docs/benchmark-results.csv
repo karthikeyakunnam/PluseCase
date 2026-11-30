@@ -1,0 +1,3 @@
+policy,frames,received,lost,concealed,target_mean_ms,target_max_ms
+fixed,200,187,172,172,100,100
+adaptive,200,187,172,172,106,139
