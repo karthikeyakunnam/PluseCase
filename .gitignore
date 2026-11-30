@@ -1,0 +1,20 @@
+build/
+build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+*.o
+*.obj
+*.out
+*.log
+.cache/
+
+# Editor and tool directories
+.vscode/
+.idea/
+.claude/
+
+# Local working notes and scratch files, not part of the shipped project
+notes/
+scratch/
