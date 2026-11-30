@@ -11,7 +11,7 @@ add_test(NAME rtp_packet_round_trip COMMAND rtp_packet_test)
 
 add_executable(control_protocol_test control_protocol_test.cpp)
 target_link_libraries(control_protocol_test PRIVATE rtp_control rtp_core)
-add_test(NAME control_protocol_framing control_protocol_test)
+add_test(NAME control_protocol_framing COMMAND control_protocol_test)
 
 add_executable(stats_test stats_test.cpp)
 target_link_libraries(stats_test PRIVATE rtp_stats rtp_core)
